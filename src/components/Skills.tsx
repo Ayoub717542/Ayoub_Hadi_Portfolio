@@ -50,7 +50,7 @@ function Skill({ name }: { name: string }) {
   const [logo, setLogo] = useState(logoUrl(name));
 
   return (
-    <li className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1 text-[13px] transition-transform hover:-translate-y-0.5 hover:border-ink/40 motion-reduce:transition-none">
+    <li className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1 text-[13px] transition-colors hover:border-ink/40">
       {logo && (
         <img
           src={logo}

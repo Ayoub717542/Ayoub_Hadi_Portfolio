@@ -37,7 +37,7 @@
 
 .loader-name {
   margin: 0;
-  font: 800 clamp(30px, 4.2vw, 40px) / 1.05 'Bricolage Grotesque', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font: 600 clamp(30px, 4.2vw, 40px) / 1.05 'Bricolage Grotesque', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 

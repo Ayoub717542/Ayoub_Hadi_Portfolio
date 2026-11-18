@@ -14,7 +14,7 @@ export function Experience() {
           <li key={job.company + job.start} className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6">
             <p className="pt-1 font-mono text-xs text-muted">{period(job.start, job.end)}</p>
             <div>
-              <h3 className="font-semibold">
+              <h3 className="font-medium">
                 {tr(job.role)} <span className="font-normal text-muted">· {job.company}</span>
               </h3>
               <p className="mt-2 leading-relaxed text-muted">{tr(job.summary)}</p>

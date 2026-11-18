@@ -11,15 +11,16 @@
   --color-line: #cdc6b9;    /* borders */
   --color-accent: #1e40af;  /* the one accent color (dark blue) */
 
-  /* Chatbot terminal (ChatBot.tsx): light terminal by day, dark terminal by night */
-  --color-chat-bg: #f3f1ec;     /* window */
-  --color-chat-bar: #e9e5dd;    /* title bar and input bar */
-  --color-chat-text: #24292f;
-  --color-chat-dim: #6e6a63;    /* hints, placeholder */
-  --color-chat-line: #d0c9bc;   /* borders */
-  --color-chat-blue: #0969da;   /* visitor's "> " */
-  --color-chat-green: #1a7f37;  /* "✓ ready", ">_", AI badge */
-  --color-chat-purple: #8250df; /* assistant's "◆ " */
+  /* Chatbot terminal (ChatBot.tsx): same warm colors as the site.
+     The names say where each color is used: "blue" = accent, "purple" = quiet grey. */
+  --color-chat-bg: #f1ede6;     /* window, one step lighter than the page */
+  --color-chat-bar: #e7e3db;    /* title bar and input bar (= page background) */
+  --color-chat-text: #1f1d1a;   /* = ink */
+  --color-chat-dim: #5c574f;    /* hints, placeholder (= muted) */
+  --color-chat-line: #cdc6b9;   /* borders, window dots (= line) */
+  --color-chat-blue: #1e40af;   /* visitor's "> " (= accent) */
+  --color-chat-green: #3d6b45;  /* "✓ ready", ">_" (soft green) */
+  --color-chat-purple: #5c574f; /* assistant's "◆ " (= muted) */
 
   /* Arabic font is in every stack: Latin text keeps its font, Arabic uses IBM Plex Sans Arabic */
   --font-sans: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
@@ -35,14 +36,14 @@
   --color-muted: #9c968c;
   --color-line: #2c2a27;
   --color-accent: #5b8def;
-  --color-chat-bg: #0d1117;
-  --color-chat-bar: #161b22;
-  --color-chat-text: #e6edf3;
-  --color-chat-dim: #8b949e;
-  --color-chat-line: #30363d;
-  --color-chat-blue: #58a6ff;
-  --color-chat-green: #3fb950;
-  --color-chat-purple: #d2a8ff;
+  --color-chat-bg: #1a1917;
+  --color-chat-bar: #151413;
+  --color-chat-text: #ece8e1;
+  --color-chat-dim: #9c968c;
+  --color-chat-line: #2c2a27;
+  --color-chat-blue: #5b8def;
+  --color-chat-green: #7fae86;
+  --color-chat-purple: #9c968c;
   color-scheme: dark;
 }
 
@@ -75,12 +76,10 @@
   }
 }
 
-/* Small uppercase label used for sub-headings */
+/* Small mono label used for sub-headings */
 .label {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--color-muted);
 }
 
@@ -132,8 +131,8 @@
   view-transition-name: lang-switch;
 }
 
-/* Chatbot (src/components/ChatBot.tsx): window pops in, cursor blinks,
-   a glow ring pulses around the button. Still for reduced-motion visitors. */
+/* Chatbot (src/components/ChatBot.tsx): window pops in, cursor blinks.
+   Still for reduced-motion visitors. */
 @media (prefers-reduced-motion: no-preference) {
   .chat-pop {
     animation: chat-pop 0.25s ease-out;
@@ -141,9 +140,6 @@
   }
   .chat-cursor {
     animation: chat-blink 1s steps(1) infinite;
-  }
-  .chat-ring {
-    animation: chat-ring 2.4s ease-out infinite;
   }
 }
 @keyframes chat-pop {
@@ -155,14 +151,6 @@
 @keyframes chat-blink {
   50% {
     opacity: 0;
-  }
-}
-@keyframes chat-ring {
-  from {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent);
-  }
-  to {
-    box-shadow: 0 0 0 18px transparent;
   }
 }
 

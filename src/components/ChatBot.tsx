@@ -90,9 +90,9 @@ export function ChatBot() {
         >
           {/* Title bar like a terminal window */}
           <div className="flex items-center gap-2 border-b border-chat-line bg-chat-bar px-4 py-2.5">
-            <span className="size-3 rounded-full bg-[#ff5f56]" />
-            <span className="size-3 rounded-full bg-[#ffbd2e]" />
-            <span className="size-3 rounded-full bg-[#27c93f]" />
+            <span className="size-3 rounded-full bg-chat-line" />
+            <span className="size-3 rounded-full bg-chat-line" />
+            <span className="size-3 rounded-full bg-chat-line" />
             <span className="ms-2 flex-1 truncate text-xs text-chat-dim" dir="ltr">
               hadi@portfolio: ~/ask-ai
             </span>
@@ -151,9 +151,10 @@ export function ChatBot() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="type your question…"
+              aria-label="Your question"
               maxLength={1000}
               autoFocus
-              className="flex-1 bg-transparent text-chat-text outline-none placeholder:text-chat-dim/70"
+              className="flex-1 bg-transparent text-chat-text outline-none placeholder:text-chat-dim"
             />
             <button
               type="submit"
@@ -172,24 +173,17 @@ export function ChatBot() {
           onClick={toggle}
           className="chat-pop mb-3 rounded-lg border border-line bg-bg px-3 py-2 text-xs shadow-lg"
         >
-          👋 Ask my AI about me!
+          Ask my AI about me
         </button>
       )}
 
-      {/* The button: </> icon, pulsing glow ring, "AI" badge */}
+      {/* The button: </> icon */}
       <button
         onClick={toggle}
         aria-label="Chat"
-        className="chat-ring group relative flex size-14 items-center justify-center rounded-full bg-accent text-white shadow-lg transition-transform hover:scale-110"
+        className="flex size-14 items-center justify-center rounded-full bg-accent text-white shadow-lg transition-colors hover:bg-accent/85"
       >
-        {open ? (
-          <X className="size-6" />
-        ) : (
-          <CodeXml className="size-6 transition-transform duration-300 group-hover:rotate-12" />
-        )}
-        <span className="absolute -end-1 -top-1 rounded-full bg-chat-green px-1.5 py-0.5 text-[10px] font-bold leading-none text-chat-bg">
-          AI
-        </span>
+        {open ? <X className="size-6" /> : <CodeXml className="size-6" />}
       </button>
     </div>
   );

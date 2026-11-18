@@ -44,17 +44,14 @@ export function Sidebar() {
           className="photo aspect-[7/8] w-24 rounded-lg object-cover"
         />
 
-        <h1 className="mt-8 font-display text-5xl font-extrabold tracking-tight">{profile.name}</h1>
+        <h1 className="mt-8 font-display text-5xl font-semibold tracking-tight">{profile.name}</h1>
         <p className="mt-3 text-lg font-medium">{tr(profile.role)}</p>
         <p className="mt-1 font-mono text-sm text-muted">{profile.stack}</p>
 
         {profile.openToWork && (
           <div className="mt-6 text-sm">
             <p className="flex items-center gap-2 font-medium">
-              <span className="relative flex size-2">
-                <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
-                <span className="relative size-2 rounded-full bg-emerald-500" />
-              </span>
+              <span className="size-2 rounded-full bg-emerald-500" />
               {t('openToWork')}
             </p>
             <p className="mt-1 ps-4 text-muted">{tr(profile.lookingFor)}</p>
@@ -69,8 +66,8 @@ export function Sidebar() {
                 <li key={id}>
                   <a href={`#${id}`} className="group flex items-center gap-4 py-1 text-sm font-medium">
                     <span
-                      className={`h-px transition-all ${
-                        isActive ? 'w-16 bg-accent' : 'w-8 bg-muted group-hover:w-16 group-hover:bg-ink'
+                      className={`h-px w-16 origin-left transition-[scale,background-color] rtl:origin-right ${
+                        isActive ? 'bg-accent' : 'scale-x-50 bg-muted group-hover:scale-x-100 group-hover:bg-ink'
                       }`}
                     />
                     <span className={isActive ? 'text-ink' : 'text-muted group-hover:text-ink'}>{t(id)}</span>

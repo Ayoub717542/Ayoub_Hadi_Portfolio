@@ -17,18 +17,18 @@ function ProjectImage({ project }: { project: Project }) {
       src={project.image}
       alt={title}
       loading="lazy"
-      className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+      className="size-full object-cover object-top"
     />
   ) : (
     <div className="dotted grid size-full place-items-center p-6 text-center">
-      <span className="font-display text-3xl font-bold text-muted transition-colors group-hover:text-ink">
+      <span className="font-display text-3xl font-semibold text-muted transition-colors group-hover:text-ink">
         {title.split(/\s[–-]\s/)[0]}
       </span>
     </div>
   );
 
   return link ? (
-    <ExternalLink href={link} className={frame}>
+    <ExternalLink href={link} className={`${frame} transition-colors hover:border-ink/40`}>
       {content}
     </ExternalLink>
   ) : (
@@ -57,7 +57,7 @@ export function Projects() {
           />
 
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="font-display text-2xl font-bold">{tr(project.title)}</h3>
+            <h3 className="font-display text-2xl font-semibold">{tr(project.title)}</h3>
             <span className="font-mono text-sm text-muted">{project.year}</span>
           </div>
           {project.featured && <p className="mt-1 text-xs font-medium text-accent">★ {t('featured')}</p>}

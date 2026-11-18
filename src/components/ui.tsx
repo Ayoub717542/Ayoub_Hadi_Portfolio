@@ -17,7 +17,7 @@ export function Heading({ index, title, aside }: { index: string; title: string;
   return (
     <h2 className="mb-8 flex items-center gap-4 lg:mb-6">
       <span className="font-mono text-sm text-accent">{index}</span>
-      <span className="font-display text-2xl font-bold">{title}</span>
+      <span className="font-display text-2xl font-semibold">{title}</span>
       <span className="h-px flex-1 bg-line" />
       {aside}
     </h2>
