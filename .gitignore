@@ -22,3 +22,5 @@ node_modules/
 Thumbs.db
 .idea/
 *.iml
+# Cloudflare local dev cache
+.wrangler/
