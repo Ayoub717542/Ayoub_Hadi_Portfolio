@@ -161,15 +161,70 @@ html.theme-switch::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-/* The sun / moon in the switch knob spins in when it changes */
-@media (prefers-reduced-motion: no-preference) {
-  .theme-icon {
-    animation: theme-spin 0.5s ease-out;
-  }
+/* A layer over the whole page for the drop and its ripples (created in ThemeToggle.tsx).
+   Its own view-transition-name keeps it moving on top while the circle grows;
+   without it, it would be frozen inside the page's picture. */
+.theme-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none; /* never blocks a click */
+  view-transition-name: theme-fx;
 }
-@keyframes theme-spin {
-  from {
-    opacity: 0;
-    transform: rotate(-180deg) scale(0.4);
+::view-transition-group(theme-fx),
+::view-transition-new(theme-fx) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(theme-fx) {
+  display: none;
+}
+/* The drop that falls onto the switch */
+.theme-drop {
+  position: absolute;
+  width: 22px;
+  height: 30px;
+  transform-origin: 50% 100%; /* it squashes from its bottom tip */
+}
+/* A ring that spreads from where the drop lands (same size as the 36px switch) */
+.theme-ripple {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px; /* centered on its left/top point */
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+}
+.theme-drop svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The switch's icons sit on top of each other: the moon shows in light mode, the sun in
+   dark mode. The hidden one waits turned a quarter and shrunk, so they turn as they swap. */
+.theme-moon,
+.theme-sun {
+  grid-area: 1 / 1;
+  transition:
+    transform 450ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.theme-sun,
+:root[data-theme="dark"] .theme-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+:root[data-theme="dark"] .theme-moon {
+  transform: rotate(-90deg) scale(0.6);
+}
+:root[data-theme="dark"] .theme-sun {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-moon,
+  .theme-sun {
+    transform: none !important;
   }
 }
