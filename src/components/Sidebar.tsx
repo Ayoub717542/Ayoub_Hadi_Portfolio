@@ -34,7 +34,14 @@ export function Sidebar() {
   return (
     // No inner scrollbar: the column stays fixed only on screens tall enough to show all of it
     // ("tall" is defined in index.css); on shorter screens it scrolls with the page.
-    <header className="pt-16 lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:py-12 tall:sticky tall:top-0 tall:h-screen">
+    <header className="pt-12 pb-12 lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:py-12 tall:sticky tall:top-0 tall:h-screen">
+      {/* Off-screen until focused: lets keyboard visitors jump past the header */}
+      <a
+        href="#main"
+        className="fixed start-4 top-4 z-[60] -translate-y-24 rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg transition-transform duration-200 focus:translate-y-0 focus-visible:translate-y-0 motion-reduce:transition-none"
+      >
+        {t('skipToContent')}
+      </a>
       <div>
         <img
           src={profile.photo}
@@ -44,7 +51,7 @@ export function Sidebar() {
           className="photo aspect-[7/8] w-24 rounded-lg object-cover"
         />
 
-        <h1 className="mt-8 font-display text-5xl font-semibold tracking-tight">{profile.name}</h1>
+        <h1 className="mt-6 font-display text-5xl font-semibold tracking-tight">{profile.name}</h1>
         <p className="mt-3 text-lg font-medium">{tr(profile.role)}</p>
         <p className="mt-1 font-mono text-sm text-muted">{profile.stack}</p>
 
@@ -58,13 +65,17 @@ export function Sidebar() {
           </div>
         )}
 
-        <nav className="mt-10 hidden lg:block" aria-label="Sections">
+        <nav className="mt-8 hidden lg:block" aria-label={t('navigation')}>
           <ul className="space-y-1">
             {sections.map((id) => {
               const isActive = active === id;
               return (
                 <li key={id}>
-                  <a href={`#${id}`} className="group flex items-center gap-4 py-1 text-sm font-medium">
+                  <a
+                    href={`#${id}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    className="group flex items-center gap-4 py-1 text-sm font-medium"
+                  >
                     <span
                       className={`h-px w-16 origin-left transition-[scale,background-color] rtl:origin-right ${
                         isActive ? 'bg-accent' : 'scale-x-50 bg-muted group-hover:scale-x-100 group-hover:bg-ink'
@@ -79,7 +90,7 @@ export function Sidebar() {
         </nav>
       </div>
 
-      <div className="mt-10 flex flex-col items-start gap-5">
+      <div className="mt-8 flex flex-col items-start gap-5">
         <div className="flex flex-wrap gap-3">
           <ExternalLink
             href={profile.cv}
@@ -103,17 +114,20 @@ export function Sidebar() {
           <ul className="flex gap-5 text-muted">
             <li>
               <ExternalLink href={profile.github} className="hover:text-ink">
-                <Github className="size-5" aria-label="GitHub" />
+                <Github className="size-5" aria-hidden="true" />
+                <span className="sr-only">GitHub</span>
               </ExternalLink>
             </li>
             <li>
               <ExternalLink href={profile.linkedin} className="hover:text-ink">
-                <Linkedin className="size-5" aria-label="LinkedIn" />
+                <Linkedin className="size-5" aria-hidden="true" />
+                <span className="sr-only">LinkedIn</span>
               </ExternalLink>
             </li>
             <li>
               <a href={`mailto:${profile.email}`} className="hover:text-ink">
-                <Mail className="size-5" aria-label="Email" />
+                <Mail className="size-5" aria-hidden="true" />
+                <span className="sr-only">Email</span>
               </a>
             </li>
           </ul>

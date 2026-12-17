@@ -6,7 +6,10 @@ import type { ReactNode } from 'react';
 // moves to the next page (see usePaging.ts). On phones pages are a normal list.
 export function Page({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <div id={id} className="page py-16 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-6">
+    <div
+      id={id}
+      className="page border-t border-line/70 py-12 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:border-t-0 lg:py-6"
+    >
       <div className="reveal">{children}</div>
     </div>
   );
@@ -15,7 +18,7 @@ export function Page({ id, children }: { id?: string; children: ReactNode }) {
 // "01 About ————" line at the top of a page. `aside` shows on the far end (e.g. "02 / 07").
 export function Heading({ index, title, aside }: { index: string; title: string; aside?: ReactNode }) {
   return (
-    <h2 className="mb-8 flex items-center gap-4 lg:mb-6">
+    <h2 className="mb-6 flex items-center gap-4">
       <span className="font-mono text-sm text-accent">{index}</span>
       <span className="font-display text-2xl font-semibold">{title}</span>
       <span className="h-px flex-1 bg-line" />

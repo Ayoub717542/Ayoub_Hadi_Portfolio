@@ -15,7 +15,7 @@ export default function App() {
     <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
       <Background />
       <Sidebar />
-      <main>
+      <main id="main" tabIndex={-1} className="pb-24 focus:outline-none lg:pb-0">
         <About />
         <Skills />
         <Experience />

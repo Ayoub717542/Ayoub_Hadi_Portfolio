@@ -9,12 +9,12 @@ export function Contact() {
   return (
     <Page id="contact">
       <Heading index="05" title={t('contact')} />
-      <p className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{t('contactTitle')}</p>
-      <p className="mt-5 max-w-lg leading-relaxed text-muted">{t('contactText')}</p>
+      <p className="text-balance font-display text-4xl font-semibold tracking-tight sm:text-5xl">{t('contactTitle')}</p>
+      <p className="mt-5 max-w-lg text-pretty leading-relaxed text-muted">{t('contactText')}</p>
 
       <a
         href={`mailto:${profile.email}`}
-        className="mt-10 inline-block break-all font-display text-xl font-semibold underline decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-accent sm:text-2xl"
+        className="mt-8 inline-block break-all font-display text-xl font-semibold underline decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-accent sm:text-2xl"
       >
         <bdi>{profile.email}</bdi>
       </a>
@@ -32,7 +32,7 @@ export function Contact() {
         </li>
       </ul>
 
-      <footer className="mt-16 border-t border-line pt-6 text-sm text-muted">
+      <footer className="mt-12 border-t border-line pt-6 text-sm text-muted">
         {t('builtBy')} {profile.name} · {new Date().getFullYear()}
       </footer>
     </Page>

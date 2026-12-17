@@ -64,6 +64,11 @@
     background: var(--color-accent);
     color: white;
   }
+  /* One visible keyboard focus ring for links and buttons */
+  :where(a, button, input):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
   /* Letter-spacing breaks Arabic letter joining */
   html[lang="ar"] * {
     letter-spacing: 0 !important;
@@ -137,6 +142,9 @@
   .chat-pop {
     animation: chat-pop 0.25s ease-out;
     transform-origin: bottom right;
+  }
+  [dir="rtl"] .chat-pop {
+    transform-origin: bottom left;
   }
   .chat-cursor {
     animation: chat-blink 1s steps(1) infinite;

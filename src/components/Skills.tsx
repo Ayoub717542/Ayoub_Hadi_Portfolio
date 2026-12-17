@@ -74,7 +74,7 @@ export function Skills() {
       <Heading index="02" title={t('skills')} />
       <dl className="divide-y divide-line">
         {skills.map((group) => (
-          <div key={tr(group.group)} className="grid gap-2 py-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
+          <div key={tr(group.group)} className="grid gap-2 py-3 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <dt className="pt-1 text-sm font-medium">{tr(group.group)}</dt>
             <dd>
               <ul className="flex flex-wrap gap-1.5">

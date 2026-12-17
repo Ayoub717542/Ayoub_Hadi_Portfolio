@@ -11,7 +11,7 @@ export function Experience() {
       <Heading index="03" title={t('experience')} />
       <ol className="space-y-10">
         {work.map((job) => (
-          <li key={job.company + job.start} className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6">
+          <li key={job.company + job.start} className="grid gap-2 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <p className="pt-1 font-mono text-xs text-muted">{period(job.start, job.end)}</p>
             <div>
               <h3 className="font-medium">
@@ -27,7 +27,7 @@ export function Experience() {
       <h3 className="label mt-12">{t('education')}</h3>
       <ol className="mt-5 space-y-5">
         {education.map((study) => (
-          <li key={study.school + study.start} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
+          <li key={study.school + study.start} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <p className="pt-0.5 font-mono text-xs text-muted">{period(study.start, study.end)}</p>
             <div>
               <p className="font-medium">{tr(study.degree)}</p>

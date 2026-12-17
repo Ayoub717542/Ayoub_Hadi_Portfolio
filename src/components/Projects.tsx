@@ -10,14 +10,16 @@ function ProjectImage({ project }: { project: Project }) {
   const { tr } = useLang();
   const title = tr(project.title);
   const link = project.demo || project.github;
-  const frame = 'group mt-5 block aspect-[16/10] w-full overflow-hidden rounded-lg border border-line lg:max-h-[30vh]';
+  const frame = 'group mt-5 block aspect-[16/10] w-full overflow-hidden rounded-lg border border-line';
 
   const content = project.image ? (
     <img
       src={project.image}
       alt={title}
       loading="lazy"
-      className="size-full object-cover object-top"
+      className={`size-full object-cover object-top ${
+        link ? 'transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02]' : ''
+      }`}
     />
   ) : (
     <div className="dotted grid size-full place-items-center p-6 text-center">
@@ -57,14 +59,14 @@ export function Projects() {
           />
 
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="font-display text-2xl font-semibold">{tr(project.title)}</h3>
+            <h3 className="text-balance font-display text-2xl font-semibold">{tr(project.title)}</h3>
             <span className="font-mono text-sm text-muted">{project.year}</span>
           </div>
           {project.featured && <p className="mt-1 text-xs font-medium text-accent">★ {t('featured')}</p>}
 
           <ProjectImage project={project} />
 
-          <p className="mt-4 leading-relaxed">{tr(project.summary)}</p>
+          <p className="mt-4 text-pretty leading-relaxed">{tr(project.summary)}</p>
 
           {!!project.highlights?.length && (
             <ul className="mt-3 space-y-1 text-sm text-muted">

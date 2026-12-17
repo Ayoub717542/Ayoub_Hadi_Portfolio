@@ -59,8 +59,11 @@ export function usePaging() {
     function onKey(e: KeyboardEvent) {
       const dir = KEYS[e.key];
       const target = e.target as HTMLElement;
-      const typing = target.closest?.('input, textarea, select, [contenteditable]');
-      if (!dir || typing || e.altKey || e.ctrlKey || e.metaKey) return;
+      // Don't steal keys from a focused control (Space activates buttons).
+      const interactive = target.closest?.(
+        'input, textarea, select, [contenteditable], button, summary, [role="button"], [role="radio"], [role="switch"]',
+      );
+      if (!dir || interactive || e.altKey || e.ctrlKey || e.metaKey) return;
       step(e.shiftKey && e.key === ' ' ? -1 : dir, e);
     }
 
