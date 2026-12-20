@@ -77,7 +77,7 @@ scripts/                helper tools (translate, images, SEO, icon and preview t
 ### Add or remove a skill
 Edit `src/content/skills.json`: just type the name, e.g. `"Kafka"`.
 The logo is found automatically on [simpleicons.org](https://simpleicons.org) from the name. If no logo matches, the pill shows text only.
-Name/logo exceptions are listed at the top of `src/components/Skills.tsx`.
+Name/logo exceptions are listed at the top of `src/techLogos.ts` (shared by skills, experience and project tech tags).
 
 ### Update the CV
 Replace `public/cv/Hadi_Ayoub_CV.pdf` with the new PDF (**keep the same file name**), then `git push`.

@@ -1,6 +1,7 @@
 // Small building blocks shared by the sections.
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { logoUrl } from '../techLogos';
 
 // One page of the portfolio. On desktop it fills the screen and one scroll
 // moves to the next page (see usePaging.ts). On phones pages are a normal list.
@@ -27,13 +28,32 @@ export function Heading({ index, title, aside }: { index: string; title: string;
   );
 }
 
+// One tech name with its Simple Icons logo; text only when no logo is found.
+function Tag({ name }: { name: string }) {
+  const [logo, setLogo] = useState(() => logoUrl(name));
+
+  return (
+    <li className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted">
+      {logo && (
+        <img
+          src={logo}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          onError={() => setLogo(null)}
+          className="size-3.5 shrink-0"
+        />
+      )}
+      {name}
+    </li>
+  );
+}
+
 export function Tags({ items, className = '' }: { items: string[]; className?: string }) {
   return (
     <ul className={`flex flex-wrap gap-1.5 ${className}`}>
       {items.map((item) => (
-        <li key={item} className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted">
-          {item}
-        </li>
+        <Tag key={item} name={item} />
       ))}
     </ul>
   );

@@ -1,42 +1,60 @@
 {
   "title": {
-    "en": "DevTutor AI – Programming Tutor Assistant",
-    "fr": "DevTutor AI – Assistant pédagogique en développement",
-    "ar": "DevTutor AI – مساعد تعليمي في البرمجة"
+    "en": "DevGuide – AI Programming Tutor",
+    "fr": "DevGuide – Tuteur IA en programmation",
+    "ar": "DevGuide – مدرّس برمجة بالذكاء الاصطناعي"
   },
   "year": 2026,
   "order": 1,
   "featured": true,
   "summary": {
-    "en": "An AI chat that explains programming concepts, remembers each conversation and answers from your own documents.",
-    "fr": "Un chat IA qui explique les concepts de programmation, garde la mémoire de chaque conversation et répond à partir de vos propres documents.",
-    "ar": "دردشة ذكاء اصطناعي تشرح مفاهيم البرمجة، وتتذكّر كل محادثة، وتجيب انطلاقًا من مستنداتك الخاصة."
+    "en": "An agentic AI programming tutor that explains one concept at a time, runs and grades the learner's code in an isolated Docker sandbox, grounds answers in their own PDFs with citations, and schedules reviews of weak concepts. Built with React, Spring Boot, Spring AI, Qdrant and MySQL — deployed with Docker Compose, Caddy and GitHub Actions.",
+    "fr": "Un tuteur de programmation IA agentique qui explique un concept à la fois, exécute et évalue le code de l'apprenant dans un bac à sable Docker isolé, fonde ses réponses sur ses propres PDF avec citations et planifie les révisions des notions faibles. Construit avec React, Spring Boot, Spring AI, Qdrant et MySQL — déployé avec Docker Compose, Caddy et GitHub Actions.",
+    "ar": "مدرّس برمجة وكيل بالذكاء الاصطناعي يشرح مفهوماً واحداً في كل مرة، ويشغّل كود المتعلّم ويقيّمه في بيئة Docker معزولة، ويبني إجاباته على ملفات PDF الخاصة به مع استشهادات، ويجدول مراجعة المفاهيم الضعيفة. مبنيّ بـ React وSpring Boot وSpring AI وQdrant وMySQL — ومنشور عبر Docker Compose وCaddy وGitHub Actions."
   },
   "highlights": [
     {
-      "en": "Conversation management and persistent memory with Spring AI and JDBC",
-      "fr": "Gestion des conversations et mémoire persistante avec Spring AI et JDBC",
-      "ar": "إدارة المحادثات وذاكرة دائمة باستخدام Spring AI وJDBC"
+      "en": "RAG over each conversation's PDFs with file + page citations (Qdrant, local E5 embeddings)",
+      "fr": "RAG sur les PDF de chaque conversation avec citations fichier + page (Qdrant, embeddings E5 locaux)",
+      "ar": "RAG على ملفات PDF لكل محادثة مع استشهادات بالملف والصفحة (Qdrant، تضمينات E5 محلية)"
     },
     {
-      "en": "Document import and context search in a vector store (RAG)",
-      "fr": "Import de documents et recherche de contexte dans un VectorStore (RAG)",
-      "ar": "استيراد المستندات والبحث عن السياق في قاعدة بيانات متجهية (RAG)"
+      "en": "Custom Python + Docker code runner: no network, CPU/memory/time limits, auto-graded challenges",
+      "fr": "Exécuteur de code Python + Docker maison : sans réseau, limites CPU/mémoire/temps, défis corrigés automatiquement",
+      "ar": "مشغّل كود Python + Docker مخصّص: بدون شبكة، مع حدود للمعالج والذاكرة والوقت، وتحديات تُصحَّح تلقائياً"
     },
     {
-      "en": "Answers enriched with the documents through QuestionAnswerAdvisor",
-      "fr": "Réponses enrichies par les documents avec QuestionAnswerAdvisor",
-      "ar": "إجابات مدعّمة بمحتوى المستندات عبر QuestionAnswerAdvisor"
+      "en": "AI tools for live docs and GitHub via MCP, plus generated PDF/DOCX cheat sheets",
+      "fr": "Outils IA pour les docs en direct et GitHub via MCP, plus des fiches de révision PDF/DOCX générées",
+      "ar": "أدوات ذكاء اصطناعي للوثائق الحية وGitHub عبر MCP، إضافةً إلى أوراق مراجعة PDF/DOCX مُولَّدة"
+    },
+    {
+      "en": "JWT + refresh tokens, Google/GitHub OAuth, email verification, Paddle subscriptions with webhooks",
+      "fr": "JWT + jetons de rafraîchissement, OAuth Google/GitHub, vérification d'e-mail, abonnements Paddle avec webhooks",
+      "ar": "JWT + رموز تجديد، مصادقة OAuth عبر Google/GitHub، تحقق من البريد الإلكتروني، اشتراكات Paddle مع webhooks"
+    },
+    {
+      "en": "Deployed with Docker Compose, Caddy and GitHub Actions CI/CD on my own server",
+      "fr": "Déployé avec Docker Compose, Caddy et GitHub Actions CI/CD sur mon propre serveur",
+      "ar": "منشور عبر Docker Compose وCaddy وGitHub Actions CI/CD على خادمي الخاص"
     }
   ],
   "tech": [
     "Java",
     "Spring Boot",
     "Spring AI",
-    "Gemini",
+    "Spring Security",
+    "React",
+    "Vite",
+    "Tailwind CSS",
     "MySQL",
-    "RAG"
+    "Qdrant",
+    "Gemini",
+    "Docker",
+    "Python",
+    "Paddle",
+    "GitHub Actions"
   ],
-  "github": "https://github.com/Ayoub717542/DevGuide_AI",
-  "demo": ""
+  "github": "",
+  "demo": "https://getdevguide.tech/"
 }
