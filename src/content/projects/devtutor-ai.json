@@ -8,8 +8,8 @@
   "order": 1,
   "featured": true,
   "summary": {
-    "en": "An agentic AI programming tutor that explains one concept at a time, runs and grades the learner's code in an isolated Docker sandbox, grounds answers in their own PDFs with citations, and schedules reviews of weak concepts. Built with React, Spring Boot, Spring AI, Qdrant and MySQL — deployed with Docker Compose, Caddy and GitHub Actions.",
-    "fr": "Un tuteur de programmation IA agentique qui explique un concept à la fois, exécute et évalue le code de l'apprenant dans un bac à sable Docker isolé, fonde ses réponses sur ses propres PDF avec citations et planifie les révisions des notions faibles. Construit avec React, Spring Boot, Spring AI, Qdrant et MySQL — déployé avec Docker Compose, Caddy et GitHub Actions.",
+    "en": "An agentic AI programming tutor that explains one concept at a time, runs code and grades challenges in an isolated Docker sandbox, cites the learner's PDFs, and schedules reviews of weak concepts. Built with React, Spring Boot, Spring AI, Qdrant and MySQL; deployed with Docker Compose, Caddy and GitHub Actions.",
+    "fr": "Un tuteur de programmation IA agentique qui explique un concept à la fois, exécute le code et évalue les défis dans un bac à sable Docker isolé, cite les PDF de l'apprenant et planifie la révision des notions faibles. Construit avec React, Spring Boot, Spring AI, Qdrant et MySQL ; déployé avec Docker Compose, Caddy et GitHub Actions.",
     "ar": "مدرّس برمجة وكيل بالذكاء الاصطناعي يشرح مفهوماً واحداً في كل مرة، ويشغّل كود المتعلّم ويقيّمه في بيئة Docker معزولة، ويبني إجاباته على ملفات PDF الخاصة به مع استشهادات، ويجدول مراجعة المفاهيم الضعيفة. مبنيّ بـ React وSpring Boot وSpring AI وQdrant وMySQL — ومنشور عبر Docker Compose وCaddy وGitHub Actions."
   },
   "highlights": [
